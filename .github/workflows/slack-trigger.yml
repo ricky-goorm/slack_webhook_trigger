@@ -1,0 +1,16 @@
+name: Slack Trigger Every Five Minute
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Slack Trigger
+        run: |
+          curl -X POST \
+            -H "Content-Type: application/json" \
+            -d '{}' \
+            ${{ secrets.SLACK_TRIGGER_URL }}
